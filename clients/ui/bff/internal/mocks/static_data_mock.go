@@ -260,3 +260,40 @@ func GenerateMockArtifact() openapi.Artifact {
 	}
 	return mockData
 }
+
+func GetExperimentMocks() []openapi.Experiment {
+	experiment1 := openapi.Experiment{
+		CustomProperties:         newCustomProperties(),
+		Name:                     "Experiment One",
+		Description:              stringToPointer("This experiment tests model accuracy"),
+		ExternalId:               stringToPointer("exp-001"),
+		Id:                       stringToPointer("1"),
+		CreateTimeSinceEpoch:     stringToPointer("1725282249921"),
+		LastUpdateTimeSinceEpoch: stringToPointer("1725282249921"),
+		State:                    stateToPointer(openapi.EXPERIMENTSTATE_LIVE),
+	}
+
+	experiment2 := openapi.Experiment{
+		CustomProperties:         newCustomProperties(),
+		Name:                     "Experiment Two",
+		Description:              stringToPointer("This experiment optimizes performance"),
+		ExternalId:               stringToPointer("exp-002"),
+		Id:                       stringToPointer("2"),
+		CreateTimeSinceEpoch:     stringToPointer("1725282259922"),
+		LastUpdateTimeSinceEpoch: stringToPointer("1725282259922"),
+		State:                    stateToPointer(openapi.EXPERIMENTSTATE_LIVE),
+	}
+
+	return []openapi.Experiment{experiment1, experiment2}
+}
+
+func GetExperimentListMock() openapi.ExperimentList {
+	experiments := GetExperimentMocks()
+
+	return openapi.ExperimentList{
+		NextPageToken: "abcdefgh",
+		PageSize:      2,
+		Size:          int32(len(experiments)),
+		Items:         experiments,
+	}
+}

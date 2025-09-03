@@ -41,6 +41,7 @@ const mockModelRegistryAPIs: ModelRegistryAPIs = {
   patchRegisteredModel: jest.fn(),
   patchModelVersion: jest.fn(),
   patchModelArtifact: jest.fn(),
+  listExperiments: jest.fn(),
 };
 
 describe('useModelArtifactsByVersionId', () => {

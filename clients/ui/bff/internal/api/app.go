@@ -55,6 +55,9 @@ const (
 	ModelArtifactPath            = ModelArtifactListPath + "/:" + ModelArtifactId
 	ArtifactListPath             = ModelRegistryPath + "/artifacts"
 	ArtifactPath                 = ArtifactListPath + "/:" + ArtifactId
+
+	// Experiments paths
+	ExperimentListPath = ModelRegistryPath + "/experiments"
 )
 
 type App struct {
@@ -156,6 +159,7 @@ func (app *App) Routes() http.Handler {
 	apiRouter.POST(ModelVersionArtifactListPath, app.AttachNamespace(app.RequireAccessToService(app.AttachRESTClient(app.CreateModelArtifactByModelVersionHandler))))
 	apiRouter.PATCH(ModelRegistryPath, app.AttachNamespace(app.RequireAccessToService(app.AttachRESTClient(app.UpdateModelVersionHandler))))
 	apiRouter.PATCH(ModelArtifactPath, app.AttachNamespace(app.RequireAccessToService(app.AttachRESTClient(app.UpdateModelArtifactHandler))))
+	apiRouter.GET(ExperimentListPath, app.AttachNamespace(app.RequireAccessToService(app.AttachRESTClient(app.GetAllExperimentsHandler))))
 
 	// Kubernetes routes
 	apiRouter.GET(UserPath, app.UserHandler)

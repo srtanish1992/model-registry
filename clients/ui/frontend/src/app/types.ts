@@ -155,6 +155,12 @@ export type ModelVersionList = ModelRegistryListParams & { items: ModelVersion[]
 
 export type ModelArtifactList = ModelRegistryListParams & { items: ModelArtifact[] };
 
+export type Experiment = ModelRegistryBase & {
+  // Additional experiment-specific properties can be added here
+};
+
+export type ExperimentList = ModelRegistryListParams & { items: Experiment[] };
+
 export type CreateRegisteredModel = (
   opts: APIOptions,
   data: CreateRegisteredModelData,
@@ -184,6 +190,8 @@ export type GetModelVersion = (opts: APIOptions, modelversionId: string) => Prom
 export type GetListModelVersions = (opts: APIOptions) => Promise<ModelVersionList>;
 
 export type GetListRegisteredModels = (opts: APIOptions) => Promise<RegisteredModelList>;
+
+export type GetListExperiments = (opts: APIOptions) => Promise<ExperimentList>;
 
 export type GetModelVersionsByRegisteredModel = (
   opts: APIOptions,
@@ -221,6 +229,7 @@ export type ModelRegistryAPIs = {
   getModelVersion: GetModelVersion;
   listModelVersions: GetListModelVersions;
   listRegisteredModels: GetListRegisteredModels;
+  listExperiments: GetListExperiments;
   getModelVersionsByRegisteredModel: GetModelVersionsByRegisteredModel;
   getModelArtifactsByModelVersion: GetModelArtifactsByModelVersion;
   patchRegisteredModel: PatchRegisteredModel;
