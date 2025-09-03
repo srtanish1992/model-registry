@@ -1,6 +1,8 @@
 import React from 'react';
-import { Divider, Stack, StackItem } from '@patternfly/react-core';
+import { Divider, Stack, StackItem, Button, Flex, FlexItem } from '@patternfly/react-core';
 import { ProjectObjectType, ApplicationsPage, TitleWithIcon } from 'mod-arch-shared';
+import { FlaskIcon } from '@patternfly/react-icons';
+import { useNavigate } from 'react-router-dom';
 import useRegisteredModels from '~/app/hooks/useRegisteredModels';
 import useModelVersions from '~/app/hooks/useModelVersions';
 import ModelRegistrySelectorNavigator from './ModelRegistrySelectorNavigator';
@@ -19,6 +21,7 @@ type ModelRegistryProps = Omit<
 >;
 
 const ModelRegistry: React.FC<ModelRegistryProps> = ({ ...pageProps }) => {
+  const navigate = useNavigate();
   const [registeredModels, modelsLoaded, modelsLoadError, refreshModels] = useRegisteredModels();
   const [modelVersions, versionsLoaded, versionsLoadError, refreshVersions] = useModelVersions();
 
@@ -49,9 +52,22 @@ const ModelRegistry: React.FC<ModelRegistryProps> = ({ ...pageProps }) => {
         </Stack>
       }
       headerContent={
-        <ModelRegistrySelectorNavigator
-          getRedirectPath={(modelRegistryName) => modelRegistryUrl(modelRegistryName)}
-        />
+        <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }}>
+          <FlexItem>
+            <ModelRegistrySelectorNavigator
+              getRedirectPath={(modelRegistryName) => modelRegistryUrl(modelRegistryName)}
+            />
+          </FlexItem>
+          <FlexItem>
+            <Button
+              variant="secondary"
+              icon={<FlaskIcon />}
+              onClick={() => navigate('experiments')}
+            >
+              View Experiments
+            </Button>
+          </FlexItem>
+        </Flex>
       }
       loadError={loadError}
       loaded={loaded}

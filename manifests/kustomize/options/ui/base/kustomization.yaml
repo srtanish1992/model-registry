@@ -8,6 +8,8 @@ resources:
 - model-registry-ui-service-account.yaml
 
 images:
-- name: model-registry-ui
-  newName: ghcr.io/kubeflow/model-registry/ui
-  newTag: latest
+- digest: sha256:69fe029a122adb192c7b116c65f6bdf12042baa8ac59bd424c0fc033afe5c9bb
+  name: model-registry-ui
+  newName: ghcr.io/kubeflow/model-registry/ui-standalone
+  newTag: sha-7c50427
+namespace: kubeflow

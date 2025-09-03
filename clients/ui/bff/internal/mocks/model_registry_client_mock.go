@@ -133,3 +133,8 @@ func (m *ModelRegistryClientMock) UpdateModelArtifact(_ mrserver.HTTPClientInter
 	mockData := GenerateMockModelArtifact()
 	return &mockData, nil
 }
+
+func (m *ModelRegistryClientMock) GetAllExperiments(_ mrserver.HTTPClientInterface, _ url.Values) (*openapi.ExperimentList, error) {
+	mockData := GetExperimentListMock()
+	return &mockData, nil
+}

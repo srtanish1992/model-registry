@@ -14,6 +14,7 @@ import ArchiveModelVersionDetails from './screens/ModelVersionsArchive/ArchiveMo
 import RegisteredModelsArchiveDetails from './screens/RegisteredModelsArchive/RegisteredModelArchiveDetails';
 import RegisterModel from './screens/RegisterModel/RegisterModel';
 import RegisterVersion from './screens/RegisterModel/RegisterVersion';
+import ExperimentsPage from '../experiments/ExperimentsPage';
 
 const ModelRegistryRoutes: React.FC = () => (
   <Routes>
@@ -93,6 +94,7 @@ const ModelRegistryRoutes: React.FC = () => (
         </Route>
         <Route path="*" element={<Navigate to="." />} />
       </Route>
+      <Route path="experiments" element={<ExperimentsPage />} />
       <Route path="registerModel" element={<RegisterModel />} />
       <Route path="registerVersion" element={<RegisterVersion />} />
       <Route path="*" element={<Navigate to="." />} />

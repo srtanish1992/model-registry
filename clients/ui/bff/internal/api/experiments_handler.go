@@ -9,7 +9,7 @@ import (
 	"net/http"
 )
 
-type ExperimentListEnvelope Envelope[*openapi.ContextList, None]
+type ExperimentListEnvelope Envelope[*openapi.ExperimentList, None]
 
 func (app *App) GetAllExperimentsHandler(w http.ResponseWriter, r *http.Request, _ httprouter.Params) {
 	client, ok := r.Context().Value(constants.ModelRegistryHttpClientKey).(mrserver.HTTPClientInterface)

@@ -17,6 +17,7 @@ import {
   ModelVersion,
   RegisteredModelList,
   RegisteredModel,
+  ExperimentList,
 } from '~/app/types';
 import { bumpRegisteredModelTimestamp } from '~/app/api/updateTimestamps';
 
@@ -225,6 +226,16 @@ export const patchModelArtifact =
       ),
     ).then((response) => {
       if (isModArchResponse<ModelArtifact>(response)) {
+        return response.data;
+      }
+      throw new Error('Invalid response format');
+    });
+
+export const getListExperiments =
+  (hostPath: string, queryParams: Record<string, unknown> = {}) =>
+  (opts: APIOptions): Promise<ExperimentList> =>
+    handleRestFailures(restGET(hostPath, `/experiments`, queryParams, opts)).then((response) => {
+      if (isModArchResponse<ExperimentList>(response)) {
         return response.data;
       }
       throw new Error('Invalid response format');

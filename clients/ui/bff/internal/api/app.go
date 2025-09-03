@@ -55,9 +55,9 @@ const (
 	ModelArtifactPath            = ModelArtifactListPath + "/:" + ModelArtifactId
 	ArtifactListPath             = ModelRegistryPath + "/artifacts"
 	ArtifactPath                 = ArtifactListPath + "/:" + ArtifactId
-	
+
 	// Experiments paths
-	ExperimentListPath           = ModelRegistryPath + "/experiments"
+	ExperimentListPath = ModelRegistryPath + "/experiments"
 )
 
 type App struct {

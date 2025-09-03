@@ -6,6 +6,7 @@ import { NavDataItem } from '~/app/standalone/types';
 import ModelRegistrySettingsRoutes from './pages/settings/ModelRegistrySettingsRoutes';
 import ModelRegistryRoutes from './pages/modelRegistry/ModelRegistryRoutes';
 import ModelCatalogPage from './pages/modelCatalog/screens/ModelCatalogPage';
+
 import { ModelCatalogContextProvider } from './context/modelCatalog/ModelCatalogContext';
 import useUser from './hooks/useUser';
 

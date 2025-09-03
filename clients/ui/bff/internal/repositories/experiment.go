@@ -1,6 +1,7 @@
 package repositories
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/url"
 
@@ -10,18 +11,23 @@ import (
 
 type Experiment struct{}
 
-func (e Experiment) GetAllExperiments(client mrserver.HTTPClientInterface, queryParams url.Values) (*openapi.ContextList, error) {
-	path := "/api/model_registry/v1alpha3/contexts"
-	
+func (e Experiment) GetAllExperiments(client mrserver.HTTPClientInterface, queryParams url.Values) (*openapi.ExperimentList, error) {
+	path := "/experiments"
+
 	if len(queryParams) > 0 {
 		path += "?" + queryParams.Encode()
 	}
 
-	var contextList openapi.ContextList
-	err := client.GET(path, &contextList)
+	responseBytes, err := client.GET(path)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get experiments: %w", err)
 	}
 
-	return &contextList, nil
+	var experimentList openapi.ExperimentList
+	err = json.Unmarshal(responseBytes, &experimentList)
+	if err != nil {
+		return nil, fmt.Errorf("failed to unmarshal experiment list: %w", err)
+	}
+
+	return &experimentList, nil
 }
